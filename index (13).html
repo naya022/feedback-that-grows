@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback That Grows</title>
+<meta name="claude:search" content="An interactive leadership development eLearning module on giving effective employee feedback with the Situation-Behavior-Impact model. Learners sort feedback statements, play a branching manager scenario, take a knowledge check, and earn a certificate. It also shows the full design blueprint, an instructor-led kit, a virtual session kit with a live poll and breakout timer, a one-page job aid, a generative AI workflow, and a content maintenance log. Bright blue and orange, friendly rounded type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, clear — a pediatric hospital's people team teaching new leaders.
+   IDEA: a conversation that grows — each section is one step in a real feedback talk.
+   PICTURE: two speech bubbles linked by an S-B-I path, drawn large in the opening screen.
+   COLOUR and TYPE: Seattle Children's blue #0080a2 leads, orange #ec7625 accent, white ground; Nunito.
+   LAYOUT: sticky step bar, one view at a time, wide calm cards, stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1f26);--ink:light-dark(#14303a,#e8f3f6);--soft:light-dark(#5a7079,#a9c0c8);--blue:#0080a2;--deep:light-dark(#005f78,#5cc3dd);--orange:#ec7625;--ochre:light-dark(#b8531a,#ffa66b);--tint:light-dark(#e8f5f9,#132e37);--tint2:light-dark(#fff1e6,#33231a);--line:light-dark(#cfe3ea,#24444f);--card:light-dark(#ffffff,#112830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}h2{font-size:clamp(28px,3.4vw,38px);font-weight:900}h3{font-size:21px;font-weight:800}
+p{max-width:68ch}a{color:var(--deep)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--deep)}.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ochre);background:var(--tint2);padding:3px 10px;border-radius:999px}
+.note{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Nunito;font-weight:800;color:var(--deep)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;white-space:normal}.stack td:empty{display:none}}
+[hidden]{display:none!important}
+.scene{border-radius:22px;overflow:hidden;background:var(--tint);margin:14px 0 18px}
+.otto{display:flex;gap:12px;align-items:flex-end;margin:6px 0 18px}.otto svg{width:74px;flex:none}.otto .bub{position:relative;background:var(--tint2);border-radius:18px 18px 18px 4px;padding:12px 16px;font-weight:600;max-width:60ch}.otto .bub b{color:var(--ochre)}
+.toast{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:10px;align-items:flex-end;max-width:min(360px,calc(100vw - 32px));transform:translateY(140%);transition:transform .35s}.toast.on{transform:none}.toast svg{width:64px;flex:none}.toast div{background:var(--blue);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:700}
+.rolepick{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.rolepick button{min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid var(--blue);background:transparent;color:var(--deep);font-weight:800;cursor:pointer}.rolepick button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cap{background:#0d1f26;color:#fff;font-weight:700;padding:12px 16px;border-radius:0 0 18px 18px;min-height:52px}.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.slide{flex:0 0 min(100%,620px);aspect-ratio:16/9;scroll-snap-align:start;border-radius:14px;overflow:hidden;position:relative;background:#fff;border:1.5px solid var(--line);color:#14303a}.slide h4{font-family:Nunito;font-weight:900;font-size:clamp(18px,2.6vw,26px);margin:0;padding:18px 22px 6px;color:#005f78}.slide p{margin:0;padding:0 22px;font-size:clamp(13px,1.6vw,16px)}.slide .sn{position:absolute;right:12px;bottom:8px;font-size:13px;color:#5a7079}.slide svg{position:absolute;right:0;bottom:0;width:46%;height:auto}
+.tl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.tl .card{padding:16px;border-top:6px solid var(--blue)}.tl .card:nth-child(even){border-top-color:var(--orange)}.tl label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.tl input{width:20px;height:20px;flex:none;margin-top:3px}
+.meter{height:12px;border-radius:999px;background:var(--tint);overflow:hidden;margin:8px 0 16px}.meter i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.rate{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.rate button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}.rate button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.8s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(5vw,16px)}
+.brand{font-family:Nunito;font-weight:900;font-size:19px;margin-right:auto}
+.pts{font-weight:700;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 10px;max-width:1240px;margin:0 auto}
+.steps a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);min-height:40px;display:flex;align-items:center;gap:6px}
+.steps a.on{background:#fff;color:var(--blue)}.steps a.done::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.bar{height:6px;background:rgba(255,255,255,.25)}.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .5s}
+</style>
+<header class="top">
+  <div class="wrap"><span class="brand">Feedback That Grows</span><span class="pts" id="pts">0 / 100 points</span></div>
+  <nav class="steps" id="steps" aria-label="Module sections"></nav>
+  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</header>
+
+<main>
+<style>
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}@media(min-width:761px){#heroArt{position:sticky;top:130px;margin-top:40px!important}}
+#heroArt svg{width:100%;height:auto}
+.obj{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.obj li{padding:12px 16px;background:var(--tint);border-radius:14px;border-left:5px solid var(--blue)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero figure{order:-1}}
+</style>
+<section id="v-start" class="band view"><div class="wrap hero">
+  <div>
+    <span class="tag">Leadership development · New people leaders</span>
+    <h1>Feedback that grows people, not tension</h1>
+    <p>A 20-minute self-paced module, part of a blended program with in-person and virtual sessions. You'll practice turning a tough moment into a clear, kind conversation using Situation, Behavior, Impact.</p>
+    <h3>By the end, you will be able to</h3>
+    <ol class="obj">
+      <li>Separate observable behavior from judgment in 5 out of 6 feedback statements.</li>
+      <li>Build a Situation-Behavior-Impact message for a real workplace moment.</li>
+      <li>Choose responses in a feedback conversation that keep trust and agree on a next step.</li>
+    </ol>
+    <div class="meta"><span class="tag">Self-paced eLearning</span><span class="tag">ILT kit</span><span class="tag">VILT kit</span><span class="tag">Onboarding</span><span class="tag">Compliance</span><span class="tag">Leader toolkit</span></div>
+    <div class="otto" data-tip="Hi, I'm &lt;b&gt;Otto&lt;/b&gt;, your guide. Earn points, collect badges, and help a new leader through a tough talk. Let's go!"></div>
+    <a class="btn" href="#learn" style="display:inline-flex;align-items:center;text-decoration:none">Start learning</a>
+    <a class="btn ghost" href="#blueprint" style="display:inline-flex;align-items:center;text-decoration:none;margin-left:6px">See the design</a>
+  </div>
+  <figure id="heroArt" style="margin:0" class="scene"></figure>
+</div></section>
+
+<style>.map td:first-child{font-weight:700;white-space:nowrap}.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.kp div{background:var(--tint);border-radius:14px;padding:14px}.kp b{color:var(--deep);display:block}</style>
+<section id="v-blueprint" class="band view" hidden><div class="wrap">
+  <span class="tag">Design blueprint</span>
+  <h2>How this program was designed, start to finish</h2>
+  <div class="otto" data-tip="Every choice here starts with the learner: busy leaders caring for kids and families, often on a phone between meetings."></div>
+  <div class="grid">
+    <div class="card"><h3>Business need</h3><p>New leaders are promoted for clinical or technical skill, then avoid hard conversations. Issues grow, engagement drops, and early turnover rises on their teams.</p></div>
+    <div class="card"><h3>Audience</h3><p>First-year people leaders across clinical support, patient access, and corporate teams. Busy, shift-based, mixed comfort with technology, often learning on a phone between meetings.</p></div>
+    <div class="card"><h3>Design approach</h3><p>ADDIE for structure, SAM for quick prototypes reviewed with 3–5 leaders. Adult learning principles: real problems, choice, practice before the job, and help at the moment of need.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Curriculum map: one topic, four formats</h3>
+  <div class="scroll card"><table class="stack map"><thead><tr><th>Format</th><th>What learners do</th><th>Time</th><th>Supporting tools</th></tr></thead><tbody>
+    <tr><td>Self-paced eLearning</td><td>Learn SBI, sort statements, play a branching scenario, pass a knowledge check</td><td>20 min</td><td>Built for Rise/Storyline, SCORM to Workday Learning</td></tr>
+    <tr><td>Instructor-led (ILT)</td><td>Practice live role-plays in trios with observer checklists</td><td>90 min</td><td>Facilitator guide, slides, participant workbook</td></tr>
+    <tr><td>Virtual (VILT)</td><td>Polls, breakout practice, and peer coaching on Teams or Zoom</td><td>60 min</td><td>Producer notes, breakout cards, timer</td></tr>
+    <tr><td>Onboarding journey</td><td>Work through a first-90-days checklist with manager touchpoints</td><td>90 days</td><td>Checklist, manager guide</td></tr>
+    <tr><td>Compliance scenario</td><td>Decide what to do when feedback meets policy</td><td>10 min</td><td>Quick reference guide</td></tr>
+    <tr><td>Performance support</td><td>Use the SBI card right before a real conversation</td><td>2 min</td><td>One-page job aid, leader toolkit</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:28px">Rapid development plan (SAM)</h3>
+  <div class="kp">
+    <div><b>Days 1–2 · Savvy Start</b>Meet with 3–5 leaders and a People &amp; Culture partner to agree on the problem and objectives.</div>
+    <div><b>Days 3–5 · Prototype</b>Build a rough scenario and job aid. Use generative AI for first drafts.</div>
+    <div><b>Days 6–7 · Review</b>Leaders try the prototype. Fix what confused them.</div>
+    <div><b>Week 2 · Build and pilot</b>Finish in Rise or Storyline, pilot with one cohort, then launch.</div>
+  </div>
+  <p class="note">Planned timeline for a rapid build. Each loop ends with a working version, not a document.</p>
+  <h3 style="margin-top:28px">Evaluation plan</h3>
+  <div class="kp">
+    <div><b>Level 1 · Reaction</b>Post-course survey and confidence rating.</div>
+    <div><b>Level 2 · Learning</b>Knowledge check score of 80% or higher, plus scenario path.</div>
+    <div><b>Level 3 · Behavior</b>30/60/90-day manager check-ins on feedback conversations held.</div>
+    <div><b>Level 4 · Results</b>Team engagement survey items and early-tenure turnover.</div>
+  </div>
+  <p class="note" style="margin-top:16px">Accessibility: keyboard navigation, visible focus, color contrast checked, no information by color alone, captions planned for all video.</p>
+</div></section>
+
+<style>
+.chip{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+.chip select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.chip.ok{border-color:var(--blue);background:var(--tint)}.chip.no{border-color:var(--orange);background:var(--tint2)}
+@media(max-width:560px){.chip{grid-template-columns:1fr}}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:14px 16px;margin:8px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--blue)}.opt.pick{border-color:var(--blue);background:var(--tint)}
+.fb{padding:14px 16px;border-radius:14px;background:var(--tint2);margin-top:10px}
+.lesson{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:16px 0 26px}
+.lesson div{border-radius:16px;padding:18px;color:#fff}.lesson b{font-family:Nunito;font-size:22px;display:block}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:10px}.who svg{flex:none}
+</style>
+<section id="v-learn" class="band view" hidden><div class="wrap">
+  <span class="tag">Self-paced eLearning</span>
+  <h2>Meet the model: Situation, Behavior, Impact</h2>
+  <div class="otto" data-tip="Think of SBI like a good chart note: &lt;b&gt;facts first&lt;/b&gt;, no guessing about intentions."></div>
+  <div class="card" style="margin-bottom:18px"><h3 style="margin:0">Personalize your practice</h3><p style="margin:4px 0 0">Which best describes your team? Your examples and scenario change to match.</p>
+    <div class="rolepick" role="group" aria-label="Choose your team type"><button aria-pressed="true" data-r="nc">Non-clinical team (patient access, admin, support)</button><button aria-pressed="false" data-r="c">Clinical team (nursing, care techs)</button></div></div>
+  <div class="lesson">
+    <div style="background:var(--blue)"><b>Situation</b>When and where it happened. Specific, so they can picture it.</div>
+    <div style="background:#00698a"><b>Behavior</b>What you saw or heard. Something a camera could record, not a label.</div>
+    <div style="background:var(--orange)"><b>Impact</b>What it caused for the team, families, or you. Then ask for their view.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:22px">
+    <h3>Watch · SBI in 60 seconds</h3>
+    <div class="scene" id="vid" style="margin:8px 0 0;border-radius:18px 18px 0 0"></div>
+    <div class="cap" id="vcap" aria-live="polite"></div>
+    <div class="ctl"><button class="btn" id="vPlay">Play</button><button class="btn ghost" id="vPrev" aria-label="Previous scene">Back</button><button class="btn ghost" id="vNext" aria-label="Next scene">Next</button><button class="btn ghost" id="vVoice" aria-pressed="false">Narration: off</button></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Read the transcript</summary><div id="vtx" style="margin-top:8px"></div></details>
+    <p class="note">Captions are always on. Narration uses your device's voice when available.</p>
+  </div>
+  <div class="card">
+    <h3>Activity 1 · Sort the statement</h3>
+    <div class="scene" id="waitArt"></div>
+    <p id="a1intro">Your team member Jordan has arrived late to the morning huddle three times. Label each piece of a draft message. Some pieces don't belong in good feedback at all.</p>
+    <div id="sbi"></div>
+    <button class="btn" id="sbiCheck">Check my answers</button>
+    <div class="fb" id="sbiFb" hidden></div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="who"><div><h3 style="margin:0">Activity 2 · Your conversation with Jordan</h3><span class="note">Branching scenario · 3 decisions · Fictional characters</span></div></div>
+    <div class="scene" id="stage"></div>
+    <div id="scn"></div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h3>Activity 3 · Knowledge check</h3>
+    <p class="note">4 questions · 80% to pass</p>
+    <div id="quiz"></div>
+    <button class="btn" id="quizCheck">Submit answers</button>
+    <div class="fb" id="quizFb" hidden></div>
+  </div>
+</div></section>
+
+<section id="v-onboarding" class="band view" hidden><div class="wrap">
+  <span class="tag">Onboarding · Workforce development</span>
+  <h2>Your first 90 days as a people leader</h2>
+  <div class="otto" data-tip="Feedback skills stick when they're part of the whole journey, not a one-time class. Check things off as you go!"></div>
+  <div class="scene" id="onbArt"></div>
+  <div class="meter" aria-hidden="true"><i id="onbBar"></i></div><p class="note" id="onbTx" aria-live="polite">0 of 10 done</p>
+  <div class="tl" id="onb"></div>
+  <div class="card" style="margin-top:18px"><h3>Manager guide · What your leader does at each stop</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Stop</th><th>Your manager's role</th></tr></thead><tbody>
+    <tr><td>Day 1</td><td>Welcome you, introduce your mentor, and share team goals.</td></tr>
+    <tr><td>Week 1</td><td>Walk through this program and book your ILT or VILT session.</td></tr>
+    <tr><td>Day 30</td><td>Ask how your first feedback conversations went. Coach one together.</td></tr>
+    <tr><td>Day 60</td><td>Review team engagement signals with you.</td></tr>
+    <tr><td>Day 90</td><td>Help you plan growth conversations and career pathways for your team.</td></tr>
+    </tbody></table></div></div>
+</div></section>
+
+<section id="v-compliance" class="band view" hidden><div class="wrap">
+  <span class="tag">Compliance · Scenario-based learning</span>
+  <h2>When feedback meets policy</h2>
+  <div class="otto" data-tip="Not sure what policy says? &lt;b&gt;Pause and call People &amp; Culture&lt;/b&gt;. That's always the right move."></div>
+  <div class="scene" id="compArt"></div>
+  <div class="card"><h3>Three quick decisions</h3><p class="note">Fictional scenario · General guidance, not legal advice · Always follow your organization's policies</p><div id="comp"></div></div>
+  <div class="card" style="margin-top:18px;border:3px solid var(--blue)"><h3>Compliance quick reference</h3>
+    <ul class="chk"><li>Keep health details private. Don't ask for a diagnosis.</li><li>Connect the employee with People &amp; Culture about leave or accommodation options.</li><li>Write down feedback conversations the way your organization's process says, in a private, approved place.</li><li>If the issue continues after a clear plan, follow the performance process with People &amp; Culture.</li><li>Never change pay, schedule, or duties as a reaction without following policy.</li></ul></div>
+</div></section>
+
+<style>.agenda{list-style:none;padding:0;margin:0}.agenda li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.agenda time{font-family:Nunito;font-weight:900;color:var(--deep);white-space:nowrap}
+.wb textarea{width:100%;min-height:72px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin:6px 0 12px}</style>
+<section id="v-ilt" class="band view" hidden><div class="wrap">
+  <span class="tag">Instructor-led training kit</span>
+  <h2>90-minute in-person session</h2>
+  <div class="scene" id="iltArt"></div>
+  <div class="otto" data-tip="Trios rotate roles, so every leader practices giving, receiving, and observing."></div>
+  <div class="card" style="margin-bottom:18px"><h3>Slide preview · Slides 4–7</h3>
+    <div class="slides" id="slides" tabindex="0" aria-label="Slide previews, use arrow keys"></div>
+    <div class="ctl"><button class="btn ghost" id="sPrev">Previous slide</button><button class="btn ghost" id="sNext">Next slide</button></div></div>
+  <div class="grid">
+    <div class="card"><h3>Facilitator guide · Agenda</h3><ol class="agenda">
+      <li><time>0:00</time><span><b>Open.</b> Ask: "Think of feedback that helped you grow. What made it work?" Chart answers.</span></li>
+      <li><time>0:10</time><span><b>Teach SBI.</b> Slides 4–7. Model one weak and one strong example aloud.</span></li>
+      <li><time>0:25</time><span><b>Trio role-play.</b> Leader, team member, observer. Rotate every 8 minutes with case cards.</span></li>
+      <li><time>0:55</time><span><b>Debrief.</b> Observers share one thing that built trust, one to change.</span></li>
+      <li><time>1:10</time><span><b>Plan.</b> Each leader writes an SBI message for a real conversation this week.</span></li>
+      <li><time>1:25</time><span><b>Close.</b> Hand out the SBI card. Explain the 30-day check-in.</span></li>
+    </ol></div>
+    <div class="card"><h3>Facilitator script excerpt</h3>
+      <p><b>Say:</b> "Most of us avoid feedback because we're afraid of hurting the relationship. SBI protects it, because you talk about what happened, not who someone is."</p>
+      <p><b>Do:</b> Write a label like "unprofessional" on the board. Ask the room to turn it into a behavior a camera could record.</p>
+      <p><b>Watch for:</b> Leaders who soften the message until the point disappears. Coach them to say the impact plainly, then ask a question.</p>
+      <h3 style="margin-top:20px">Observer checklist</h3>
+      <p>☐ Named a specific situation<br>☐ Described behavior, not character<br>☐ Stated the impact<br>☐ Asked for their view<br>☐ Agreed on a next step</p>
+    </div>
+    <div class="card wb"><h3>Participant workbook · Page 3</h3>
+      <label for="w1"><b>Situation:</b> When and where?</label><textarea id="w1" placeholder="Yesterday's 2 p.m. team meeting…"></textarea>
+      <label for="w2"><b>Behavior:</b> What did you see or hear?</label><textarea id="w2" placeholder="You interrupted Sam twice while she was presenting…"></textarea>
+      <label for="w3"><b>Impact:</b> What did it cause?</label><textarea id="w3" placeholder="The team didn't hear her full update, and…"></textarea>
+      <p class="note">Try it here. Your notes stay on this screen only.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>.poll button{display:block;width:100%;text-align:left;min-height:48px;margin:8px 0;padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;position:relative;overflow:hidden}
+.poll span.fill{position:absolute;inset:0 auto 0 0;background:var(--tint);transition:width .5s}.poll span.lab{position:relative;display:flex;justify-content:space-between;padding:12px 16px;font-weight:700}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.tile{border-radius:14px;overflow:hidden;background:#123540;position:relative}.tile span{position:absolute;left:8px;bottom:6px;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}.tile.talk{outline:3px solid var(--orange)}
+.timer{font-family:Nunito;font-weight:900;font-size:clamp(48px,8vw,76px);color:var(--deep);line-height:1;margin:10px 0 16px}</style>
+<section id="v-vilt" class="band view" hidden><div class="wrap">
+  <span class="tag">Virtual instructor-led training kit</span>
+  <h2>60-minute virtual session on Teams or Zoom</h2>
+  <div class="otto" data-tip="Tip: change the activity every 5 to 7 minutes to keep a virtual room awake."></div>
+  <div class="grid">
+    <div class="card" style="grid-column:1/-1"><h3>Your virtual room</h3><div class="tiles" id="tiles"></div></div>
+    <div class="card"><h3>Live poll · Opening</h3><p>"How do you feel right before giving tough feedback?"</p><div class="poll" id="poll"></div><p class="note">Bars start with sample responses. Click to add your vote.</p></div>
+    <div class="card"><h3>Breakout room · Practice round</h3><p>Pairs take turns giving SBI feedback from a case card. The partner answers as the team member.</p>
+      <div class="timer" id="tm" aria-live="polite">5:00</div>
+      <button class="btn" id="tmGo">Start</button> <button class="btn ghost" id="tmReset">Reset</button>
+      <p class="note" style="margin-top:12px">Producer sends a 1-minute warning to all rooms.</p></div>
+    <div class="card"><h3>Producer and facilitator notes</h3><p><b>Before:</b> Pre-assign breakout rooms. Paste case cards in chat. Test the poll.</p><p><b>Engagement every 5–7 minutes:</b> poll, chat waterfall, reaction, or breakout.</p><p><b>Cameras:</b> Invited, never required. Offer chat as an equal way to join in.</p><p><b>After:</b> Post the recording with captions and the job aid in Workday Learning.</p></div>
+  </div>
+</div></section>
+
+<style>.aid{max-width:760px;margin:0 auto;border:3px solid var(--blue);border-radius:22px;overflow:hidden;background:var(--card)}.aid header{background:var(--blue);color:#fff;padding:18px 24px}.aid header h2{margin:0;font-size:28px}.aid .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}.aid .row b{font-family:Nunito;font-size:20px;color:var(--deep)}
+@media(max-width:520px){.aid .row{grid-template-columns:1fr;gap:2px}}</style>
+<section id="v-job-aid" class="band view" hidden><div class="wrap">
+  <span class="tag">Performance support</span>
+  <h2>Leader toolkit: job aid, leader guide, and more</h2>
+  <div class="otto" data-tip="Two minutes with this card before a talk beats two hours of worrying about it."></div>
+  <div class="aid" id="aid">
+    <header><h2>Before your feedback conversation</h2><span>2-minute check · keep at your desk or on your phone</span></header>
+    <div class="row"><b>Situation</b><span>Name the time and place. "At Tuesday's 7:30 huddle…"</span></div>
+    <div class="row"><b>Behavior</b><span>Say what a camera would record. No labels like "lazy" or "rude."</span></div>
+    <div class="row"><b>Impact</b><span>Share the effect on patients, families, the team, or you.</span></div>
+    <div class="row"><b>Ask</b><span>"What's your view?" Then listen without planning your reply.</span></div>
+    <div class="row"><b>Agree</b><span>One next step and a check-in date. Write it down together.</span></div>
+    <div class="row" style="border:0"><b>Avoid</b><span>Feedback in public, saving it for review time, or "people are saying…"</span></div>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>Leader guide · 15-minute team huddle on feedback</h3><ol class="agenda">
+      <li><time>0:00</time><span><b>Open.</b> "This week we're practicing feedback that's specific and kind."</span></li>
+      <li><time>2:00</time><span><b>Teach.</b> Show the SBI card. Give one example from your own week.</span></li>
+      <li><time>5:00</time><span><b>Practice.</b> Pairs turn a label into SBI, such as "rude" into what a camera would see.</span></li>
+      <li><time>11:00</time><span><b>Share.</b> Two pairs read theirs aloud. Praise the specifics.</span></li>
+      <li><time>14:00</time><span><b>Close.</b> "Try one SBI thank-you this week, not just corrections."</span></li>
+    </ol></div>
+    <div class="card"><h3>What's in the toolkit</h3><ul class="chk">
+      <li>SBI conversation card (job aid)</li><li>15-minute team huddle guide</li><li>Conversation planner (workbook page)</li><li>30/60/90-day check-in questions</li><li>Email template to book a feedback talk</li></ul>
+      <div id="tkArt" style="width:120px;margin:10px auto 0"></div></div>
+  </div>
+  <p style="text-align:center;margin-top:18px"><button class="btn" id="copyAid">Copy job aid text</button> <span class="note" id="copyMsg"></span></p>
+</div></section>
+
+<style>.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:f;margin:16px 0 24px}.flow div{background:var(--tint);border-radius:14px;padding:14px}.flow b{display:block;color:var(--deep)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--blue);background:transparent;color:var(--deep);font-weight:700;cursor:pointer}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.out{background:var(--tint);border-radius:14px;padding:18px;white-space:pre-wrap}</style>
+<section id="v-ai" class="band view" hidden><div class="wrap">
+  <span class="tag">Generative AI in design</span>
+  <h2>Using generative AI to speed up design, with a human in charge</h2>
+  <div class="scene" id="aiArt"></div>
+  <div class="flow">
+    <div><b>1 · Define</b>Objectives and audience written by me first.</div>
+    <div><b>2 · Prompt</b>Ask AI for a first draft of the scenario.</div>
+    <div><b>3 · Review</b>Check facts, tone, bias, and reading level.</div>
+    <div><b>4 · Revise</b>Rewrite to match objectives and the brand voice.</div>
+    <div><b>5 · Validate</b>SME and People &amp; Culture sign-off.</div>
+  </div>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Show AI workflow step"><button aria-pressed="true" data-k="p">The prompt</button><button aria-pressed="false" data-k="d">AI first draft</button><button aria-pressed="false" data-k="r">My revision</button><button aria-pressed="false" data-k="w">What I changed</button></div>
+    <div class="out" id="aiOut" aria-live="polite"></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>Guardrails I follow</h3><p>No patient, family, or employee information goes into a prompt. Only approved tools under the AI-use policy. Every fact traced to a source or SME.</p></div>
+    <div class="card"><h3>Personalization</h3><p>AI helps write role-specific case cards, so a nurse leader and a finance leader each practice with a situation from their own day.</p></div>
+    <div class="card"><h3>Where it saves time</h3><p>First drafts of scenarios, distractors for quiz questions, and summaries of learner survey comments. Design decisions stay with me.</p></div>
+  </div>
+</div></section>
+
+<style>.chk{list-style:none;padding:0;margin:0}.chk li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line)}.chk li::before{content:"";position:absolute;left:4px;top:14px;width:16px;height:16px;border-radius:5px;background:var(--blue)}</style>
+<section id="v-maintain" class="band view" hidden><div class="wrap">
+  <span class="tag">Content management lifecycle</span>
+  <h2>Keeping the course accurate after launch</h2>
+  <div class="otto" data-tip="Content is never done. Policies change, and so do our teams."></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Version</th><th>Date</th><th>Change</th><th>Why</th><th>Approved by</th></tr></thead><tbody>
+    <tr><td>1.0</td><td>Launch</td><td>Initial release to Workday Learning</td><td>Program launch</td><td>L&amp;D lead, P&amp;C partner</td></tr>
+    <tr><td>1.1</td><td>+30 days</td><td>Added 2 case cards for non-clinical leaders</td><td>Pilot feedback</td><td>L&amp;D lead</td></tr>
+    <tr><td>1.2</td><td>+90 days</td><td>Rewrote quiz question 3 distractors</td><td>Item analysis showed confusion</td><td>L&amp;D lead</td></tr>
+    <tr><td>2.0</td><td>Annual</td><td>Full review against policy and survey data</td><td>Scheduled review</td><td>P&amp;C leadership</td></tr>
+  </tbody></table><p class="note">Sample log showing the process; dates are relative.</p></div>
+  <div class="card" style="margin-top:18px;background:var(--tint2);border-color:var(--orange)"><h3>About this version</h3><p style="margin:0">This web page is a portfolio prototype. The production version would be built in Articulate Rise or Storyline, exported as SCORM, and published to Workday Learning with completion tracking and the 80% pass rule.</p></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div id="mArt" style="float:right;width:110px;margin:-6px 0 6px 10px"></div><h3>Publishing to the LMS</h3><ul class="chk"><li>Export SCORM package and test in LMS preview</li><li>Set completion rules and passing score (80%)</li><li>Attach job aid and VILT recording as resources</li><li>Assign audience and due dates</li><li>Confirm completion reporting</li></ul></div>
+    <div class="card"><h3>Review cadence</h3><ul class="chk"><li>Monthly: learner comments and help tickets</li><li>Quarterly: quiz item analysis and completion data</li><li>Annually: full content and policy review</li><li>Anytime: policy change triggers a rapid update</li></ul></div>
+  </div>
+</div></section>
+
+<style>.cert{max-width:760px;margin:20px auto 0;text-align:center;border:3px solid var(--orange);border-radius:24px;padding:clamp(22px,4vw,44px);background:var(--card)}.cert .big{font-family:Nunito;font-weight:900;font-size:clamp(30px,5vw,46px);color:var(--deep);margin:10px 0}
+.badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0 4px}.badge{width:130px;padding:12px;border-radius:18px;border:1.5px dashed var(--line);opacity:.55}.badge.got{opacity:1;border:2px solid var(--orange);background:var(--tint2)}.badge svg{width:56px;height:56px;display:block;margin:0 auto 6px}.badge b{display:block;font-size:14px}.badge span{font-size:13px;color:var(--soft)}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}.namebox input{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;width:min(100%,280px)}</style>
+<section id="v-finish" class="band view" hidden><div class="wrap" style="text-align:center">
+  <span class="tag">Completion</span>
+  <h2>Nice work. Now try it for real.</h2>
+  <p style="margin:0 auto">Use the job aid before your next feedback conversation. Your 30-day check-in will ask how it went.</p>
+  <div class="scene" id="finArt" style="max-width:860px;margin-inline:auto"></div>
+  <div class="badges" id="badges"></div>
+  <div class="card" style="max-width:760px;margin:18px auto;text-align:center"><h3>Quick survey (Level 1)</h3>
+    <p style="margin:0 auto 8px"><b>How useful was this for your job?</b></p><div class="rate" data-q="u"></div>
+    <p style="margin:14px auto 8px"><b>How confident do you feel giving feedback now?</b></p><div class="rate" data-q="c"></div>
+    <label for="svc" class="note" style="display:block;margin-top:14px">One thing we should change</label><textarea id="svc" style="width:100%;min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:6px"></textarea>
+    <button class="btn" id="svSend" style="margin-top:10px">Send feedback</button><p class="note" id="svMsg" aria-live="polite">Responses stay on this screen in this prototype.</p></div>
+  <div class="namebox"><label for="nm" class="note" style="align-self:center">Name for your certificate</label><input id="nm" placeholder="Your name"></div>
+  <div class="cert" aria-live="polite"><div class="note">Certificate of completion</div><div class="big" id="certName">Your name</div><div>completed <b>Feedback That Grows</b></div><div style="margin-top:12px;font-size:20px;font-weight:800;color:var(--ochre)" id="certScore"></div><div class="note" id="certMsg" style="margin-top:8px"></div></div>
+</div></section>
+</main>
+
+<div class="toast" id="toast" aria-live="polite"><svg viewBox="-50 -150 110 160"></svg><div id="toastTx"></div></div>
+<footer class="band" style="background:var(--tint);padding-block:22px"><div class="wrap note">Portfolio concept by Naya Roquemore for a Learning Experience Designer application. Not affiliated with or endorsed by Seattle Children's. All characters, including Otto the otter and Byte the robot, are original and fictional.</div></footer>
+
+<script>
+{
+const SK=['#ffdbac','#f1c27d','#e0ac69','#c68642','#8d5524','#5a3825','#3d2417'];
+function P(o){const {x=0,y=0,s=1,skin=SK[3],hair='#1b1b1b',hs='short',role='staff',top='#0080a2',pants='#2c3e50',mood='happy',flip=false,glasses=false,wave=false,cast=false,cheer=false,prop=''}=o;
+ const sl=role==='doctor'?'#f4f7f9':top, pc=role==='nurse'?top:pants;
+ let g=`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><ellipse cx="0" cy="0" rx="34" ry="6" fill="#00303d" opacity=".12"/>`;
+ if(hs==='long')g+=`<path d="M-35 -132 Q-40 -88 -24 -86 L24 -86 Q40 -88 35 -132Z" fill="${hair}"/>`;
+ if(hs==='hijab')g+=`<path d="M-41 -126 Q-41 -172 0 -172 Q41 -172 41 -126 L46 -80 Q0 -68 -46 -80Z" fill="${hair}"/>`;
+ g+=`<rect x="-21" y="-46" width="17" height="44" rx="7" fill="${pc}"/><rect x="4" y="-46" width="17" height="44" rx="7" fill="${pc}"/><ellipse cx="-13" cy="-3" rx="12" ry="6" fill="#3a3330"/><ellipse cx="13" cy="-3" rx="12" ry="6" fill="#3a3330"/>`;
+ const arm=(side,up)=>{const ax=side<0?-42:27,hx=side<0?-34.5:34.5;return up?`<g transform="rotate(${side*28} ${hx} -90)"><rect x="${ax}" y="-136" width="15" height="46" rx="7.5" fill="${cast&&side>0?'#ffd23f':sl}"/><circle cx="${hx}" cy="-138" r="7.5" fill="${skin}"/></g>`:`<rect x="${ax}" y="-92" width="15" height="46" rx="7.5" fill="${cast&&side>0?'#ffd23f':sl}"/>${cast&&side>0?`<path d="M${ax+3} -80h9M${ax+3} -70h9" stroke="#ec7625" stroke-width="2"/>`:''}<circle cx="${hx}" cy="-46" r="7.5" fill="${skin}"/>`};
+ g+=arm(-1,cheer)+arm(1,wave||cheer);
+ g+=`<rect x="-31" y="-98" width="62" height="58" rx="22" fill="${role==='doctor'?'#f4f7f9':top}"/>`;
+ if(role==='doctor')g+=`<path d="M-11 -98 L0 -78 L11 -98Z" fill="${top}"/><path d="M0 -78 V-42" stroke="#cfdbe1" stroke-width="2"/><rect x="10" y="-70" width="14" height="10" rx="2" fill="#dfe8ec"/><path d="M-15 -97 Q-17 -70 -2 -66" fill="none" stroke="#3b4a54" stroke-width="3"/><path d="M15 -97 Q17 -72 6 -70" fill="none" stroke="#3b4a54" stroke-width="3"/><circle cx="-1" cy="-63" r="5" fill="#9fb3bd" stroke="#3b4a54" stroke-width="2"/>`;
+ if(role==='nurse')g+=`<path d="M-12 -98 L0 -84 L12 -98" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/><rect x="-24" y="-76" width="13" height="9" rx="2" fill="#fff" opacity=".85"/>`;
+ if(role==='staff')g+=`<path d="M-10 -98 L0 -74 L10 -98" fill="none" stroke="#ec7625" stroke-width="2.5"/><rect x="-6" y="-75" width="12" height="15" rx="2" fill="#fff" stroke="#ec7625" stroke-width="2"/>`;
+ if(role==='kid')g+=`<path d="M0 -82 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#fff" opacity=".85"/>`;
+ if(prop==='teddy')g+=`<g transform="translate(-2 -58)"><circle cx="-9" cy="-14" r="5" fill="#a0673a"/><circle cx="9" cy="-14" r="5" fill="#a0673a"/><circle cy="-6" r="10" fill="#b87a47"/><ellipse cy="10" rx="12" ry="11" fill="#b87a47"/><circle cx="-3" cy="-8" r="1.6"/><circle cx="3" cy="-8" r="1.6"/><ellipse cy="-3" rx="3" ry="2" fill="#5b3a22"/></g>`;
+ if(prop==='clip')g+=`<g transform="translate(22 -62) rotate(12)"><rect x="-11" y="-14" width="22" height="28" rx="3" fill="#b07a4a"/><rect x="-8" y="-9" width="16" height="20" fill="#fff"/><path d="M-5 -4h10M-5 1h10M-5 6h7" stroke="#0080a2" stroke-width="1.6"/></g>`;
+ g+=`<rect x="-7" y="-104" width="14" height="9" fill="${skin}"/>`;
+ if(hs!=='hijab')g+=`<circle cx="-31" cy="-126" r="7" fill="${skin}"/><circle cx="31" cy="-126" r="7" fill="${skin}"/>`;
+ g+=hs==='hijab'?`<ellipse cx="0" cy="-126" rx="27" ry="30" fill="${skin}"/>`:`<circle cx="0" cy="-128" r="31" fill="${skin}"/>`;
+ const cap=`<path d="M-32 -126 Q-36 -165 0 -163 Q36 -165 32 -126 Q22 -147 -4 -145 Q-22 -147 -32 -126Z" fill="${hair}"/>`;
+ if(hs==='short'||hs==='long')g+=cap;
+ if(hs==='buzz')g+=`<path d="M-31 -130 Q-32 -161 0 -160 Q32 -161 31 -130 Q20 -150 0 -150 Q-20 -150 -31 -130Z" fill="${hair}" opacity=".75"/>`;
+ if(hs==='bun')g+=`<circle cx="0" cy="-166" r="13" fill="${hair}"/>`+cap;
+ if(hs==='curly')g+=[[-27,-140,13],[-15,-154,14],[2,-159,14],[19,-153,14],[29,-139,12],[-31,-128,9],[32,-127,9]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${hair}"/>`).join('');
+ if(hs==='puffs')g+=`<circle cx="-30" cy="-156" r="15" fill="${hair}"/><circle cx="30" cy="-156" r="15" fill="${hair}"/>`+cap;
+ if(hs==='hijab')g+=`<path d="M-29 -136 Q0 -170 29 -136 Q0 -150 -29 -136Z" fill="${hair}"/>`;
+ g+=`<circle cx="-11" cy="-126" r="3.8" fill="#1d1d1f"/><circle cx="11" cy="-126" r="3.8" fill="#1d1d1f"/><circle cx="-10" cy="-127.5" r="1.2" fill="#fff"/><circle cx="12" cy="-127.5" r="1.2" fill="#fff"/><ellipse cx="-19" cy="-114" rx="5" ry="3" fill="#ff7b7b" opacity=".4"/><ellipse cx="19" cy="-114" rx="5" ry="3" fill="#ff7b7b" opacity=".4"/>`;
+ if(glasses)g+=`<g fill="none" stroke="#2b2b2b" stroke-width="2"><circle cx="-11" cy="-126" r="8"/><circle cx="11" cy="-126" r="8"/><path d="M-3 -126h6"/></g>`;
+ const m={happy:`<path d="M-9 -113 Q0 -103 9 -113" stroke="#5a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>`,big:`<path d="M-11 -114 Q0 -99 11 -114Z" fill="#7a2e1e"/>`,neutral:`<path d="M-7 -110 H7" stroke="#5a2a1a" stroke-width="3" stroke-linecap="round"/>`,sad:`<path d="M-9 -106 Q0 -115 9 -106" stroke="#5a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-17 -138 L-6 -135 M17 -138 L6 -135" stroke="#3a2a22" stroke-width="2.5" stroke-linecap="round"/>`,wow:`<ellipse cx="0" cy="-109" rx="5" ry="6" fill="#7a2e1e"/>`};
+ return g+(m[mood]||m.happy)+'</g>';}
+function B(o){const {x=0,y=0,s=1,skin=SK[1],blanket='#ffd23f',mood='sleep',hair='#3a2a22'}=o;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-28" rx="24" ry="30" fill="${blanket}"/><path d="M-22 -40 Q0 -20 22 -40" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/><circle cx="0" cy="-64" r="19" fill="${skin}"/><path d="M-4 -83 q4 -6 8 0" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>${mood==='sleep'?`<path d="M-10 -65 q4 3 8 0 M2 -65 q4 3 8 0" stroke="#3a2a22" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<circle cx="-6" cy="-66" r="2.6" fill="#1d1d1f"/><circle cx="6" cy="-66" r="2.6" fill="#1d1d1f"/>`}<path d="M-4 -56 q4 3 8 0" stroke="#7a2e1e" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="-58" rx="4" ry="2.4" fill="#ff7b7b" opacity=".45"/><ellipse cx="11" cy="-58" rx="4" ry="2.4" fill="#ff7b7b" opacity=".45"/></g>`;}
+function OT(o={}){const {x=0,y=0,s=1,mood='happy',wave=true}=o;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="0" rx="40" ry="6" fill="#00303d" opacity=".12"/><path d="M26 -20 Q70 -18 64 -60 Q58 -30 24 -40Z" fill="#7a4e32"/><ellipse cx="0" cy="-48" rx="34" ry="46" fill="#8a5a3b"/><ellipse cx="0" cy="-40" rx="22" ry="31" fill="#e3c39d"/><ellipse cx="-16" cy="-4" rx="11" ry="6" fill="#7a4e32"/><ellipse cx="16" cy="-4" rx="11" ry="6" fill="#7a4e32"/>${wave?`<g transform="rotate(40 30 -72)"><rect x="24" y="-118" width="14" height="44" rx="7" fill="#8a5a3b"/><circle cx="31" cy="-118" r="8" fill="#7a4e32"/></g>`:`<rect x="24" y="-74" width="14" height="36" rx="7" fill="#8a5a3b"/>`}<rect x="-38" y="-74" width="14" height="36" rx="7" fill="#8a5a3b"/><circle cx="-24" cy="-130" r="8" fill="#7a4e32"/><circle cx="24" cy="-130" r="8" fill="#7a4e32"/><circle cx="0" cy="-106" r="30" fill="#8a5a3b"/><path d="M-26 -118 Q0 -150 26 -118 Q0 -128 -26 -118Z" fill="#1fa1c2"/><ellipse cx="0" cy="-96" rx="19" ry="14" fill="#efd8b8"/><circle cx="-11" cy="-110" r="4" fill="#1d1d1f"/><circle cx="11" cy="-110" r="4" fill="#1d1d1f"/><circle cx="-10" cy="-111.5" r="1.3" fill="#fff"/><circle cx="12" cy="-111.5" r="1.3" fill="#fff"/><ellipse cx="0" cy="-101" rx="6" ry="4" fill="#3a2416"/>${mood==='wow'?`<ellipse cx="0" cy="-91" rx="4" ry="5" fill="#7a2e1e"/>`:`<path d="M-7 -93 Q0 -86 7 -93" stroke="#3a2416" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}<path d="M-12 -98 H-30 M-12 -95 L-28 -90 M12 -98 H30 M12 -95 L28 -90" stroke="#3a2416" stroke-width="1.5" stroke-linecap="round"/><rect x="-12" y="-66" width="24" height="12" rx="4" fill="#fff"/><text x="0" y="-57" font-family="Nunito" font-weight="900" font-size="9" text-anchor="middle" fill="#0080a2">OTTO</text></g>`;}
+function BOT(o={}){const {x=0,y=0,s=1}=o;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="5" fill="#00303d" opacity=".12"/><rect x="-24" y="-60" width="48" height="52" rx="14" fill="#0080a2"/><circle cx="0" cy="-34" r="9" fill="#ec7625"/><rect x="-36" y="-52" width="10" height="30" rx="5" fill="#00698a"/><rect x="26" y="-52" width="10" height="30" rx="5" fill="#00698a"/><path d="M0 -104 V-92" stroke="#00698a" stroke-width="4"/><circle cx="0" cy="-108" r="7" fill="#ec7625"/><rect x="-32" y="-96" width="64" height="40" rx="14" fill="#1fa1c2"/><rect x="-24" y="-89" width="48" height="26" rx="9" fill="#e8f5f9"/><circle cx="-10" cy="-77" r="4" fill="#00303d"/><circle cx="10" cy="-77" r="4" fill="#00303d"/><path d="M-6 -69 Q0 -65 6 -69" stroke="#00303d" stroke-width="2" fill="none"/><text x="0" y="-16" font-family="Nunito" font-weight="900" font-size="9" text-anchor="middle" fill="#fff">BYTE</text></g>`;}
+const balloon=(x,y,c)=>`<path d="M${x} ${y+38} q-6 30 4 60" stroke="#8aa6b0" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="22" ry="27" fill="${c}"/><ellipse cx="${x-8}" cy="${y-10}" rx="5" ry="8" fill="#fff" opacity=".35"/><path d="M${x-4} ${y+27} l4 6 4 -6z" fill="${c}"/>`;
+const svg=(vb,body,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" style="width:100%;height:auto;display:block">${body}</svg>`;
+function crop(o){return svg('-50 -176 100 104',P(o),'')}
+
+
+const $=id=>document.getElementById(id);
+const otto=t=>`<svg viewBox="-50 -150 110 160" aria-hidden="true">${OT({wave:true})}</svg><div class="bub">${t}</div>`;
+document.querySelectorAll('.otto[data-tip]').forEach(d=>d.innerHTML=otto(d.dataset.tip.replace(/&lt;/g,'<').replace(/&gt;/g,'>')));
+document.querySelector('#toast svg').innerHTML=OT({wave:true});
+let tt;function toast(m){$('toastTx').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2800)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){if(RM)return;const c=document.createElement('div');c.className='conf';const col=['#0080a2','#ec7625','#ffd23f','#1fa1c2','#7b6fd0','#ff7b7b'];
+ c.innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;background:${col[Math.floor(Math.random()*col.length)]};animation-delay:${Math.random()*.8}s;animation-duration:${2.2+Math.random()*1.4}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+const tint='<rect x="0" y="0" width="100%" height="100%" fill="var(--tint)"/>';
+$('heroArt').innerHTML=svg('0 0 640 470',tint+`<rect x="360" y="30" width="230" height="150" rx="20" fill="#fff" opacity=".7"/><path d="M360 105h230M475 30v150" stroke="var(--tint)" stroke-width="6"/><ellipse cx="420" cy="80" rx="26" ry="10" fill="#fff"/><ellipse cx="540" cy="140" rx="30" ry="11" fill="#fff"/><rect x="0" y="420" width="640" height="50" fill="#0080a2" opacity=".1"/>`+balloon(600,230,'#ec7625')+balloon(560,260,'#ffd23f')+balloon(620,290,'#0080a2')+
+ `<path d="M120 70 C200 20 260 110 330 60" fill="none" stroke="#0080a2" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><g font-family="Nunito" font-weight="900" font-size="24" text-anchor="middle"><circle cx="120" cy="70" r="27" fill="#fff" stroke="#0080a2" stroke-width="4"/><text x="120" y="79" fill="#0080a2">S</text><circle cx="225" cy="58" r="27" fill="#fff" stroke="#0080a2" stroke-width="4"/><text x="225" y="67" fill="#0080a2">B</text><circle cx="330" cy="60" r="27" fill="#ec7625"/><text x="330" y="69" fill="#fff">I</text></g>`+
+ OT({x:62,y:445,s:.95})+P({x:170,y:445,s:1.25,skin:SK[5],hair:'#141414',hs:'bun',role:'doctor',glasses:true})+P({x:292,y:445,s:1.22,skin:SK[2],hair:'#5a3a22',role:'nurse',top:'#1f9bb8',wave:true})+P({x:410,y:445,s:1.22,skin:SK[3],hair:'#7b6fd0',hs:'hijab',role:'staff',top:'#ec7625'})+B({x:414,y:398,s:.8,skin:SK[1]})+P({x:510,y:448,s:.86,skin:SK[4],hs:'puffs',role:'kid',top:'#ffd23f',pants:'#0080a2',cast:true,mood:'big'})+P({x:590,y:450,s:.78,skin:SK[0],hair:'#c9862f',hs:'curly',role:'kid',top:'#7b6fd0',prop:'teddy'}),'A children\'s hospital team: a doctor, a nurse, a parent holding a baby, two kids, and Otto the otter guide');
+$('waitArt').innerHTML=svg('0 0 640 230',tint+`<rect x="20" y="40" width="190" height="150" rx="14" fill="#fff"/><rect x="20" y="40" width="190" height="34" rx="14" fill="#0080a2"/><text x="115" y="63" font-family="Nunito" font-weight="900" font-size="17" fill="#fff" text-anchor="middle">Patient check-in</text><text x="115" y="110" font-family="Nunito" font-weight="800" font-size="15" fill="#b8531a" text-anchor="middle">No one at the desk</text><text x="115" y="138" font-family="Nunito" font-size="14" fill="#5a7079" text-anchor="middle">Wait time: about 20 min</text><circle cx="590" cy="52" r="30" fill="#fff" stroke="#0080a2" stroke-width="4"/><path d="M590 52V32M590 52l14 8" stroke="#14303a" stroke-width="4" stroke-linecap="round"/><rect x="250" y="168" width="360" height="14" rx="7" fill="#0080a2" opacity=".25"/>`+P({x:290,y:212,s:.82,skin:SK[1],hair:'#2a2a2a',role:'staff',top:'#7b6fd0',mood:'neutral'})+B({x:293,y:180,s:.6,skin:SK[4],mood:'awake'})+P({x:380,y:212,s:.6,skin:SK[5],hair:'#141414',hs:'curly',role:'kid',top:'#ec7625',prop:'teddy',mood:'sad'})+P({x:465,y:212,s:.82,skin:SK[2],hair:'#b9b9b9',hs:'bun',role:'staff',top:'#1fa1c2',glasses:true,mood:'neutral'})+P({x:550,y:212,s:.62,skin:SK[0],hair:'#7a4a22',hs:'long',role:'kid',top:'#ffd23f',mood:'wow'}),'Families and kids waiting at an empty patient check-in desk');
+function stage(jm,line){$('stage').innerHTML=svg('0 0 640 250',tint+`<rect x="250" y="170" width="140" height="12" rx="6" fill="#b07a4a"/><rect x="262" y="182" width="10" height="56" fill="#8f6038"/><rect x="368" y="182" width="10" height="56" fill="#8f6038"/><rect x="286" y="152" width="16" height="18" rx="3" fill="#ec7625"/><rect x="338" y="152" width="16" height="18" rx="3" fill="#0080a2"/>`+(line?`<rect x="140" y="14" width="360" height="54" rx="18" fill="#fff"/><text x="320" y="47" font-family="Nunito" font-weight="800" font-size="16" fill="#14303a" text-anchor="middle">${line}</text>`:'')+P({x:180,y:240,s:1,skin:SK[1],hair:'#1b1b1b',hs:'long',role:'staff',top:'#0080a2'})+P({x:460,y:240,s:1,skin:SK[6],hair:'#141414',hs:'curly',role:role==='c'?'nurse':'staff',top:role==='c'?'#1f9bb8':'#ec7625',mood:jm,flip:true})+`<text x="180" y="20" font-family="Nunito" font-weight="800" font-size="14" fill="var(--deep)" text-anchor="middle">${line?'':'You (Maya)'}</text><text x="460" y="20" font-family="Nunito" font-weight="800" font-size="14" fill="var(--deep)" text-anchor="middle">${line?'':'Jordan'}</text>`,'Maya, a new manager, talking with Jordan across a small table')}
+$('iltArt').innerHTML=svg('0 0 640 240',tint+`<rect x="30" y="40" width="110" height="140" rx="8" fill="#fff" stroke="#cfe3ea" stroke-width="3"/><text x="85" y="80" font-family="Nunito" font-weight="900" font-size="26" fill="#0080a2" text-anchor="middle">S</text><text x="85" y="118" font-family="Nunito" font-weight="900" font-size="26" fill="#0080a2" text-anchor="middle">B</text><text x="85" y="156" font-family="Nunito" font-weight="900" font-size="26" fill="#ec7625" text-anchor="middle">I</text><path d="M55 180l-15 50M115 180l15 50" stroke="#8f6038" stroke-width="5"/><rect x="290" y="180" width="300" height="12" rx="6" fill="#b07a4a"/>`+P({x:200,y:232,s:.95,skin:SK[4],hair:'#141414',hs:'bun',role:'staff',top:'#ec7625',prop:'clip',wave:true})+P({x:340,y:232,s:.8,skin:SK[0],hair:'#a35a2a',hs:'buzz',role:'nurse',top:'#1f9bb8',mood:'big'})+P({x:440,y:232,s:.8,skin:SK[3],hair:'#0080a2',hs:'hijab',role:'staff',top:'#7b6fd0'})+P({x:540,y:232,s:.8,skin:SK[5],hair:'#141414',hs:'short',role:'doctor',prop:'clip',glasses:true})+`<g font-family="Nunito" font-weight="800" font-size="13" fill="var(--deep)" text-anchor="middle"><text x="200" y="24">Facilitator</text><text x="340" y="70">Leader</text><text x="440" y="70">Team member</text><text x="540" y="70">Observer</text></g>`,'A facilitator at a flipchart and a trio practicing a role-play');
+const T=[["Dr. Okafor",{skin:SK[5],hair:'#141414',hs:'short',role:'doctor'}],["Priya, RN",{skin:SK[3],hair:'#1b1b1b',hs:'long',role:'nurse',top:'#1f9bb8'}],["Luis",{skin:SK[2],hair:'#3a2a22',hs:'buzz',role:'staff',top:'#ec7625',mood:'big'}],["Mei",{skin:SK[1],hair:'#141414',hs:'bun',role:'staff',top:'#7b6fd0',glasses:true}],["Amina",{skin:SK[4],hair:'#0080a2',hs:'hijab',role:'nurse',top:'#1fa1c2'}],["Sam",{skin:SK[0],hair:'#c9862f',hs:'curly',role:'staff',top:'#0080a2',mood:'wow'}]];
+$('tiles').innerHTML=T.map(([n,o],i)=>`<div class="tile${i===1?' talk':''}">${svg('-50 -176 100 104',`<rect x="-50" y="-176" width="100" height="104" fill="${['#1d4f5e','#2a3f6b','#5b3a5e','#1f5e4f','#6b4a2a','#2a4f6b'][i]}"/>`+P(o),n)}<span>${n}</span></div>`).join('')+`<div class="tile">${svg('-55 -150 110 104',`<rect x="-55" y="-150" width="110" height="104" fill="#0080a2"/>`+OT({wave:true}),'Otto, producer')}<span>Otto · producer</span></div>`;
+$('aiArt').innerHTML=svg('0 0 640 210',tint+`<rect x="150" y="26" width="170" height="44" rx="16" fill="#fff"/><text x="235" y="54" font-family="Nunito" font-weight="800" font-size="15" fill="#14303a" text-anchor="middle">Draft ready in 8 sec!</text><rect x="360" y="26" width="200" height="44" rx="16" fill="#fff"/><text x="460" y="54" font-family="Nunito" font-weight="800" font-size="15" fill="#14303a" text-anchor="middle">Great. Now a human checks it.</text>`+BOT({x:220,y:200,s:1.05})+P({x:350,y:202,s:.8,skin:SK[4],hair:'#141414',hs:'puffs',role:'staff',top:'#0080a2',glasses:true,prop:'clip'})+OT({x:480,y:200,s:.85,wave:false}),'Byte the robot hands an AI draft to a designer and Otto for review');
+$('mArt').innerHTML=svg('-60 -180 120 186',P({skin:SK[5],hair:'#141414',hs:'puffs',role:'nurse',top:'#1f9bb8',prop:'clip'}),'Nurse with a clipboard');
+$('finArt').innerHTML=svg('0 0 760 300',tint+balloon(60,70,'#ec7625')+balloon(110,100,'#ffd23f')+balloon(700,70,'#0080a2')+balloon(650,100,'#7b6fd0')+OT({x:70,y:285,s:.85})+P({x:175,y:285,s:.95,skin:SK[6],hair:'#141414',hs:'curly',role:'staff',top:'#ec7625',cheer:true,mood:'big'})+P({x:280,y:285,s:.95,skin:SK[1],hair:'#1b1b1b',hs:'long',role:'staff',top:'#0080a2',cheer:true,mood:'big'})+P({x:385,y:285,s:.95,skin:SK[5],hair:'#141414',hs:'bun',role:'doctor',glasses:true,cheer:true,mood:'big'})+P({x:480,y:288,s:.66,skin:SK[4],hs:'puffs',role:'kid',top:'#ffd23f',pants:'#0080a2',cast:true,cheer:true,mood:'big'})+P({x:565,y:285,s:.95,skin:SK[2],hair:'#5a3a22',role:'nurse',top:'#1f9bb8',cheer:true,mood:'big'})+BOT({x:680,y:285,s:.95}),'Everyone celebrating your completion');
+const BD=[["sorter","Fact finder","Activity 1: 5+ correct","#0080a2"],["talker","Trust builder","Scenario: 25+ points","#ec7625"],["quiz","Quiz whiz","Knowledge check passed","#7b6fd0"],["onboard","Journey planner","All 10 onboarding steps","#ffb02e"],["policy","Policy pro","Compliance: 3 of 3","#0b9e7a"],["explorer","Explorer","Visited every section","#1fa1c2"]];
+const got={};
+function badges(){$('badges').innerHTML=BD.map(([k,n,d,c])=>`<div class="badge${got[k]?' got':''}"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="${got[k]?c:'#cfe3ea'}"/><path d="M28 12l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L28 35.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#fff"/></svg><b>${n}</b><span>${got[k]?'Earned':d}</span></div>`).join('')}
+function earn(k,msg){if(got[k])return;got[k]=true;badges();toast('Badge earned: '+msg);confetti()}
+
+const S=[["start","Welcome"],["blueprint","Design"],["learn","Learn"],["onboarding","Onboarding"],["compliance","Compliance"],["ilt","ILT kit"],["vilt","VILT kit"],["job-aid","Toolkit"],["ai","AI workflow"],["maintain","Maintain"],["finish","Finish"]];
+const seen=new Set();const score={sbi:0,scn:0,quiz:0};
+const nav=document.getElementById('steps');
+nav.innerHTML=S.map(([k,l])=>`<a href="#${k}" id="n-${k}">${l}</a>`).join('');
+function total(){return score.sbi+score.scn+score.quiz}
+function upd(){document.getElementById('pts').textContent=total()+' / 100 points';
+  document.getElementById('barfill').style.width=Math.round(seen.size/S.length*100)+'%';
+  const t=total();document.getElementById('certScore').textContent='Score: '+t+' / 100';
+  document.getElementById('certMsg').textContent=t>=80?'Passed with flying colors.':'Finish the activities in Learn to raise your score.';}
+function show(){const h=location.hash.slice(1);const k=S.some(s=>s[0]===h)?h:'start';
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+k);seen.add(k);
+  S.forEach(([x])=>{const a=document.getElementById('n-'+x);a.classList.toggle('on',x===k);a.classList.toggle('done',seen.has(x)&&x!==k);if(x===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(seen.size===S.length)earn('explorer','Explorer');if(k==='finish'){confetti();badges()}if(k!=='learn'&&typeof vStop==='function'&&vt){vStop();try{speechSynthesis.cancel()}catch(e){}}
+  document.getElementById('n-'+k).scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0);upd();}
+addEventListener('hashchange',show);
+
+let role="nc";const clin=t=>role!=="c"?t:t.replace("7:30 a.m. huddle","7:00 a.m. shift huddle").replace("7:30 sharp","7:00 sharp").replace("Families at check-in waited about 20 minutes because coverage wasn't set.","The team started handoff one person short, and two families waited longer for help.").replace("Jordan has been late to huddle","Jordan, a patient care tech, has been late to shift huddle").replace("check-in didn't have coverage, so families waited","handoff started one person short, so two families waited longer for help").replace("Skip huddle","Skip shift huddle");
+const chips0=[["At Tuesday's 7:30 a.m. huddle,","S"],["you arrived about 15 minutes after we started.","B"],["Honestly, you're just not a team player.","N"],["Families at check-in waited about 20 minutes because coverage wasn't set.","I"],["Everyone on the team is annoyed with you.","N"],["I want to understand what's getting in the way. What's your view?","A"]];
+const L={S:"Situation",B:"Behavior",I:"Impact",A:"Ask for their view",N:"Doesn't belong"};
+let chips=[];const sbi=document.getElementById('sbi');
+function renderChips(){chips=chips0.map(([t,a])=>[clin(t),a]);$('sbiFb').hidden=true;sbi.innerHTML=chips.map(([t],i)=>`<div class="chip" id="c${i}"><span>"${t}"</span><select aria-label="Label for statement ${i+1}"><option value="">Choose…</option>${Object.entries(L).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>`).join('');}renderChips();
+document.getElementById('sbiCheck').onclick=()=>{let c=0;chips.forEach(([,a],i)=>{const el=document.getElementById('c'+i),v=el.querySelector('select').value;el.classList.toggle('ok',v===a);el.classList.toggle('no',v!==a);if(v===a)c++});
+  score.sbi=c*5;const fb=document.getElementById('sbiFb');fb.hidden=false;
+  if(c>=5)earn('sorter','Fact finder');else toast(c+' of 6. Check the orange ones and try again!');
+  fb.innerHTML=`<b>${c} of 6 correct (+${c*5} points).</b> ${c>=5?'You can spot the difference between behavior and judgment.':'Tip: labels like "not a team player" and secondhand claims like "everyone is annoyed" aren\'t observable behavior, so they start an argument instead of a conversation.'}`;upd();};
+
+const scn0=[
+ {q:"Jordan has been late to huddle three times this week. What do you do first?",o:[["Post a reminder in the team chat that huddle starts at 7:30 sharp.",0,"It feels safe, but Jordan may not connect it to them, and others may feel called out. Public reminders aren't feedback."],["Ask Jordan for 10 private minutes today.",10,"Yes. Soon and private keeps the details fresh and protects Jordan's dignity."],["Note it and bring it up at the annual review.",0,"Waiting months turns a small fix into a surprise. Feedback works best close to the moment."]]},
+ {q:"You're sitting down with Jordan. How do you open?",o:[["\"You're always late, and it's unacceptable.\"",0,"\"Always\" and a judgment put Jordan on defense. The conversation becomes about fairness, not the fix."],["\"At Tuesday's huddle you came in about 15 minutes after we started, and check-in didn't have coverage, so families waited. What's going on?\"",10,"That's SBI plus a question. Specific, calm, and it invites Jordan in."],["\"Hey, is everything okay? Don't worry too much about huddles.\"",5,"Caring, but the message disappears. Jordan leaves without knowing the impact."]]},
+ {q:"Jordan explains their bus route changed and daycare drop-off now runs late. What next?",o:[["\"I hear you, but the rules are the same for everyone.\"",0,"Consistency matters, but shutting down the reason ends problem-solving and costs trust."],["\"Thanks for telling me. Let's find something that works. Could a 7:45 recap or a shift swap help? What would you suggest?\"",10,"Great. You stayed on the goal and asked Jordan to co-own the solution. Agree on a check-in date next."],["\"No problem. Skip huddle until things settle down.\"",5,"Kind, but the coverage problem is still there for families and the team."]]}];
+let scn=[];function buildScn(){scn=scn0.map(x=>({q:clin(x.q),o:x.o.map(o=>[clin(o[0]),o[1],clin(o[2])])}))}buildScn();
+let si=0,ss=0;const sc=document.getElementById('scn');
+function drawS(){if(si>=scn.length){score.scn=Math.round(ss/30*30);stage(ss>=25?'big':ss>=15?'happy':'sad',ss>=25?'Jordan: "Thanks for working this out with me."':'Jordan still seems unsure. Try another path?');if(ss>=25)earn('talker','Trust builder');sc.innerHTML=`<div class="fb"><b>Scenario complete: ${ss} of 30 points.</b> ${ss===30?'You kept trust and solved the problem.':'Replay to try a different path.'}</div><button class="btn ghost" id="replay" style="margin-top:12px">Replay scenario</button>`;document.getElementById('replay').onclick=()=>{si=0;ss=0;drawS()};upd();return}
+  if(si===0)stage('neutral','');const s=scn[si];sc.innerHTML=`<p class="note">Decision ${si+1} of 3</p><p><b>${s.q}</b></p>${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}<div id="sfb"></div>`;
+  sc.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[+b.dataset.i];ss+=o[1];sc.querySelectorAll('.opt').forEach(x=>{x.disabled=true});b.classList.add('pick');stage(o[1]===10?'big':o[1]===5?'neutral':'sad','');toast(o[1]===10?'Otto: Nailed it!':o[1]===5?'Otto: Close. See why below.':'Otto: Hmm, watch Jordan\'s face.');
+    document.getElementById('sfb').innerHTML=`<div class="fb"><b>+${o[1]} points.</b> ${o[2]}</div><button class="btn" id="nx" style="margin-top:12px">${si<2?'Next decision':'See results'}</button>`;document.getElementById('nx').onclick=()=>{si++;drawS()}})}
+drawS();
+document.querySelectorAll('.rolepick button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('.rolepick button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChips();buildScn();si=0;ss=0;drawS();$('a1intro').firstChild.textContent=role==='c'?'Your team member Jordan, a patient care tech, has arrived late to the 7:00 a.m. shift huddle three times. Label each piece of a draft message. Some pieces don\'t belong in good feedback at all.':'Your team member Jordan has arrived late to the morning huddle three times. Label each piece of a draft message. Some pieces don\'t belong in good feedback at all.';toast(role==='c'?'Otto: Switched to clinical examples.':'Otto: Switched to non-clinical examples.')});
+
+const Q=[["Which of these is a behavior?",["She has a bad attitude.","He rolled his eyes when I asked for the report.","They don't care about the team."],1],["What does the I in SBI stand for?",["Intent","Improvement","Impact"],2],["When is corrective feedback most useful?",["Soon after it happens, in private","At the next team meeting","At the yearly performance review"],0],["After you share the impact, what should you do?",["Move on quickly to keep it short","Ask for their view and agree on a next step","Repeat the message so it sticks"],1]];
+document.getElementById('quiz').innerHTML=Q.map(([q,o],i)=>`<fieldset style="border:0;padding:0;margin:0 0 16px"><legend><b>${i+1}. ${q}</b></legend>${o.map((t,j)=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer"><input type="radio" name="q${i}" value="${j}" style="width:20px;height:20px">${t}</label>`).join('')}</fieldset>`).join('');
+document.getElementById('quizCheck').onclick=()=>{let c=0;Q.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===q[2])c++});score.quiz=c*10;if(c*25>=80){earn('quiz','Quiz whiz')}else toast('Otto: '+c+' of 4. You can retry!');const fb=document.getElementById('quizFb');fb.hidden=false;
+  fb.innerHTML=`<b>${c} of 4 correct (${c*25}%).</b> ${c>=4||c*25>=80?'You passed. Head to the ILT and VILT kits, or finish to get your certificate.':'Review the SBI cards above and try again. You need 80% to pass.'}`;upd();};
+
+const PV=[["Confident",4],["A little nervous",9],["I tend to avoid it",6],["Depends on the person",7]];let voted=false;const pl=document.getElementById('poll');
+function drawP(){const t=PV.reduce((a,p)=>a+p[1],0);pl.innerHTML=PV.map(([l,n],i)=>`<button data-i="${i}" ${voted?'disabled':''}><span class="fill" style="width:${Math.round(n/t*100)}%"></span><span class="lab"><span>${l}</span><span>${Math.round(n/t*100)}%</span></span></button>`).join('');
+  pl.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(voted)return;voted=true;PV[+b.dataset.i][1]++;drawP()})}drawP();
+
+let left=300,tick=null;const tm=document.getElementById('tm'),go=document.getElementById('tmGo');
+function fmt(){tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+go.onclick=()=>{if(left<=0){left=300;fmt()}if(tick){clearInterval(tick);tick=null;go.textContent='Resume';return}go.textContent='Pause';tick=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(tick);tick=null;go.textContent='Start';tm.textContent='Time!'}},1000)};
+document.getElementById('tmReset').onclick=()=>{clearInterval(tick);tick=null;left=300;fmt();go.textContent='Start'};
+
+document.getElementById('copyAid').onclick=()=>{const t=document.getElementById('aid').innerText;const m=document.getElementById('copyMsg');
+  navigator.clipboard.writeText(t).then(()=>m.textContent='Copied.').catch(()=>m.textContent='Copy blocked here. Select the card text instead.')};
+
+const AI={p:"You are an instructional designer for a children's hospital's People & Culture team.\nAudience: first-year people leaders, clinical and non-clinical.\nObjective: learners choose responses that keep trust and agree on a next step.\nWrite a 3-decision branching scenario about a team member who is late to morning huddles.\nEach decision: 3 options (best, partial, poor) with one-sentence feedback.\nUse fictional names only. Reading level: grade 8. No medical details.",
+ d:"Decision 1: Your employee is constantly late. What do you do?\nA) Give them a verbal warning immediately.\nB) Use the feedback sandwich: praise, criticism, praise.\nC) Ignore it.\n\nFeedback: B is best because sandwiching criticism makes it easier to hear!",
+ r:"Decision 1: Jordan has been late to huddle three times this week. What do you do first?\nA) Post a reminder in the team chat.\nB) Ask Jordan for 10 private minutes today.\nC) Note it for the annual review.\n\nFeedback for B: Soon and private keeps the details fresh and protects Jordan's dignity.",
+ w:"• Replaced \"constantly late\" with a fact: three times this week. The AI draft modeled the judgment we teach leaders to avoid.\n• Removed the feedback sandwich. It conflicts with the SBI model and often buries the message.\n• Removed jumping to a warning. That's a policy step, not a first conversation, so I checked it against HR guidance.\n• Made every option believable. \"Ignore it\" was too easy to rule out.\n• Matched the brand voice: warm, plain, no exclamation points."};
+const ao=document.getElementById('aiOut');function aiShow(k){ao.textContent=AI[k];document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>aiShow(b.dataset.k));aiShow('p');
+
+const nm=document.getElementById('nm');nm.oninput=()=>{document.getElementById('certName').textContent=nm.value.trim()||'Your name'};
+
+// explainer
+const VS=[["Feedback can feel scary. Situation, Behavior, Impact makes it simple.",()=>OT({x:200,y:240,s:1,mood:'wow'})+P({x:420,y:240,s:1,skin:SK[1],hair:'#1b1b1b',hs:'long',role:'staff',mood:'sad'})],
+ ["Situation: say when and where it happened, like Tuesday's 7:30 huddle.",()=>`<circle cx="230" cy="120" r="70" fill="#fff" stroke="#0080a2" stroke-width="8"/><path d="M230 120V75M230 120l32 18" stroke="#14303a" stroke-width="8" stroke-linecap="round"/><text x="420" y="140" font-family="Nunito" font-weight="900" font-size="90" fill="#0080a2" text-anchor="middle">S</text>`],
+ ["Behavior: describe what a camera would record. Not a label like lazy or rude.",()=>`<rect x="150" y="70" width="150" height="100" rx="18" fill="#14303a"/><circle cx="225" cy="120" r="34" fill="#1fa1c2" stroke="#fff" stroke-width="6"/><rect x="185" y="52" width="50" height="22" rx="6" fill="#14303a"/><circle cx="282" cy="88" r="6" fill="#ec7625"/><text x="440" y="140" font-family="Nunito" font-weight="900" font-size="90" fill="#0080a2" text-anchor="middle">B</text>`],
+ ["Impact: share what it caused for families, the team, or you.",()=>P({x:170,y:240,s:.85,skin:SK[3],hair:'#7b6fd0',hs:'hijab',role:'staff',top:'#ec7625',mood:'neutral'})+B({x:174,y:202,s:.65,skin:SK[5]})+P({x:280,y:240,s:.62,skin:SK[0],hair:'#c9862f',hs:'curly',role:'kid',top:'#7b6fd0',prop:'teddy',mood:'sad'})+`<text x="470" y="140" font-family="Nunito" font-weight="900" font-size="90" fill="#ec7625" text-anchor="middle">I</text>`],
+ ["Then ask for their view, listen, and agree on one next step together.",()=>P({x:220,y:240,s:1,skin:SK[1],hair:'#1b1b1b',hs:'long',role:'staff',mood:'big'})+P({x:420,y:240,s:1,skin:SK[6],hair:'#141414',hs:'curly',role:'staff',top:'#ec7625',mood:'big',flip:true})]];
+let vi=0,vt=null,voice=false;
+function vShow(){$('vid').innerHTML=svg('0 0 640 250',tint+VS[vi][1](),'Explainer scene '+(vi+1)+' of '+VS.length);$('vcap').textContent=(vi+1)+'/'+VS.length+' · '+VS[vi][0];
+ if(voice){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(VS[vi][0]))}catch(e){}}}
+function vStop(){clearInterval(vt);vt=null;$('vPlay').textContent='Play'}
+$('vPlay').onclick=()=>{if(vt){vStop();return}if(vi>=VS.length-1)vi=0;$('vPlay').textContent='Pause';vShow();vt=setInterval(()=>{if(vi>=VS.length-1){vStop();return}vi++;vShow()},5000)};
+$('vPrev').onclick=()=>{vStop();vi=Math.max(0,vi-1);vShow()};$('vNext').onclick=()=>{vStop();vi=Math.min(VS.length-1,vi+1);vShow()};
+$('vVoice').onclick=()=>{voice=!voice;$('vVoice').textContent='Narration: '+(voice?'on':'off');$('vVoice').setAttribute('aria-pressed',voice);if(!voice){try{speechSynthesis.cancel()}catch(e){}}};
+$('vtx').innerHTML=VS.map(v=>`<p style="margin:4px 0">${v[0]}</p>`).join('');vi=0;$('vid').innerHTML=svg('0 0 640 250',tint+VS[0][1](),'Explainer scene 1');$('vcap').textContent='1/'+VS.length+' · '+VS[0][0];
+// onboarding
+const ON=[["Day 1",["Meet your mentor","Read your team's goals"]],["Week 1",["Finish this eLearning module","Book your ILT or VILT session"]],["Day 30",["Hold 2 SBI feedback conversations","Debrief one with your manager"]],["Day 60",["Give one SBI thank-you to each person","Review team engagement signals"]],["Day 90",["Hold a growth conversation with each team member","Map one career pathway for your team"]]];
+$('onb').innerHTML=ON.map(([d,it],i)=>`<div class="card"><h3>${d}</h3>${it.map((t,j)=>`<label><input type="checkbox" data-k="${i}-${j}">${t}</label>`).join('')}</div>`).join('');
+$('onb').onchange=()=>{const n=$('onb').querySelectorAll('input:checked').length;$('onbBar').style.width=n*10+'%';$('onbTx').textContent=n+' of 10 done';if(n===10)earn('onboard','Journey planner')};
+$('onbArt').innerHTML=svg('0 0 640 220',tint+`<path d="M60 190 C200 120 300 210 420 140 S560 110 600 60" fill="none" stroke="#0080a2" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/><g font-family="Nunito" font-weight="900" font-size="13" fill="#fff" text-anchor="middle"><circle cx="600" cy="60" r="26" fill="#ec7625"/><text x="600" y="65">90</text><circle cx="420" cy="140" r="22" fill="#0080a2"/><text x="420" y="145">30</text></g>`+P({x:150,y:210,s:.9,skin:SK[2],hair:'#3a2a22',hs:'short',role:'staff',top:'#0080a2',wave:true,mood:'big'})+P({x:260,y:210,s:.9,skin:SK[6],hair:'#9a9a9a',hs:'buzz',role:'doctor',glasses:true})+OT({x:520,y:212,s:.75}),'A new leader starts the 90-day journey with a mentor and Otto');
+// compliance
+const CQ=[["Jordan tells you the lateness is because of medical appointments for a health condition. What do you do?",[["Ask what the diagnosis is so you can plan around it.",0,"Leaders shouldn't ask for medical details. Keep the focus on the job and the options."],["Thank Jordan, keep it private, and connect them with People & Culture about options.",1,"Right. People & Culture can explain leave or accommodation options, and the details stay confidential."],["Tell the team so they'll understand.",0,"Health information is private. Sharing it, even kindly, breaks trust and policy."]]],
+ ["Where should you write down the feedback conversation?",[["In the team group chat, so everyone's aligned.",0,"Feedback records are private, never in a shared channel."],["In a private note, following your organization's documentation process.",1,"Yes. Dated, factual, and in an approved private place."],["Nowhere. It was just a talk.",0,"Without notes, it's hard to show support or follow a fair process later."]]],
+ ["Two weeks later, the lateness continues despite your agreed plan. What next?",[["Keep handling it alone and hope it improves.",0,"Waiting usually makes it harder for everyone, including Jordan."],["Quietly move Jordan to a worse shift.",0,"Changing schedules as a reaction, without process, can be unfair and against policy."],["Follow the performance process and loop in People & Culture.",1,"Correct. A fair, consistent process protects Jordan, the team, and you."]]]];
+let cq=0,cs=0;function drawC(){const c=$('comp');if(cq>=CQ.length){c.innerHTML=`<div class="fb"><b>${cs} of 3 correct.</b> ${cs===3?'Policy pro! You protected privacy and fairness.':'Review the quick reference below, then try again.'}</div><button class="btn ghost" id="cAgain" style="margin-top:12px">Try again</button>`;$('cAgain').onclick=()=>{cq=0;cs=0;drawC()};if(cs===3)earn('policy','Policy pro');return}
+ const [q,o]=CQ[cq];c.innerHTML=`<p class="note">Decision ${cq+1} of 3</p><p><b>${q}</b></p>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x[0]}</button>`).join('')}<div id="cfb"></div>`;
+ c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];cs+=x[1];c.querySelectorAll('.opt').forEach(y=>y.disabled=true);b.classList.add('pick');toast(x[1]?'Otto: Spot on!':'Otto: Let\'s look at why.');$('cfb').innerHTML=`<div class="fb"><b>${x[1]?'Correct.':'Not quite.'}</b> ${x[2]}</div><button class="btn" id="cNext" style="margin-top:12px">${cq<2?'Next':'See results'}</button>`;$('cNext').onclick=()=>{cq++;drawC()}})}
+drawC();
+$('compArt').innerHTML=svg('0 0 640 220',tint+`<rect x="400" y="40" width="150" height="110" rx="14" fill="#fff"/><rect x="400" y="40" width="150" height="30" rx="14" fill="#0080a2"/><text x="475" y="61" font-family="Nunito" font-weight="900" font-size="13" fill="#fff" text-anchor="middle">People &amp; Culture</text><path d="M440 105l18 18 36-40" stroke="#ec7625" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+P({x:170,y:212,s:.9,skin:SK[1],hair:'#1b1b1b',hs:'long',role:'staff',prop:'clip'})+P({x:300,y:212,s:.9,skin:SK[6],hair:'#141414',hs:'curly',role:'staff',top:'#ec7625',mood:'neutral',flip:true})+OT({x:590,y:214,s:.6,wave:false}),'A leader with Jordan, and a People and Culture checklist');
+// slides
+const SL=[["Slide 4 · Why feedback feels hard","Most new leaders avoid it because they fear hurting the relationship.",P({x:120,y:250,s:.95,skin:SK[4],hair:'#141414',hs:'puffs',role:'staff',mood:'sad'})],
+ ["Slide 5 · SBI in one breath","Situation. Behavior. Impact. Then ask: what's your view?",OT({x:140,y:250,s:1})],
+ ["Slide 6 · Label or behavior?","\"Unprofessional\" → \"You took a personal call at the check-in desk while 3 families waited.\"",P({x:120,y:250,s:.95,skin:SK[2],hair:'#5a3a22',role:'nurse',top:'#1f9bb8',mood:'wow'})],
+ ["Slide 7 · Your turn: trio practice","Leader, team member, observer. 8 minutes each. Use your case card.",P({x:80,y:250,s:.8,skin:SK[5],hair:'#141414',hs:'bun',role:'doctor',mood:'big'})+P({x:180,y:250,s:.8,skin:SK[0],hair:'#c9862f',hs:'curly',role:'staff',top:'#7b6fd0',mood:'big'})]];
+$('slides').innerHTML=SL.map(([h,p,a])=>`<div class="slide"><h4>${h}</h4><p>${p}</p><svg viewBox="0 0 260 260" aria-hidden="true">${a}</svg><span class="sn">Feedback That Grows</span></div>`).join('');
+const sStep=d=>{const el=$('slides'),w=el.querySelector('.slide').offsetWidth+16;el.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})};
+$('sPrev').onclick=()=>sStep(-1);$('sNext').onclick=()=>sStep(1);$('slides').onkeydown=e=>{if(e.key==='ArrowRight'){sStep(1);e.preventDefault()}if(e.key==='ArrowLeft'){sStep(-1);e.preventDefault()}};
+$('tkArt').innerHTML=svg('-60 -180 120 186',P({skin:SK[3],hair:'#1b1b1b',hs:'short',role:'staff',top:'#0080a2',prop:'clip',mood:'big'}),'Leader holding the toolkit');
+// survey
+const sv={};document.querySelectorAll('.rate').forEach(r=>{r.innerHTML=[1,2,3,4,5].map(n=>`<button aria-pressed="false" aria-label="${n} out of 5">${n}</button>`).join('');r.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{sv[r.dataset.q]=i+1;r.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j<=i))})});
+$('svSend').onclick=()=>{if(!sv.u||!sv.c){$('svMsg').textContent='Please rate both questions first.';return}$('svMsg').textContent='Thank you! Usefulness '+sv.u+'/5, confidence '+sv.c+'/5. In production this goes to the LMS survey report.';toast('Otto: Thanks for the feedback!')};
+badges();
+show();
+}
+</script>
+</body>
+</html>
